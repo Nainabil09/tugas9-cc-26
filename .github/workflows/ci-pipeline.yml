@@ -1,0 +1,26 @@
+name: Cloud CI Pipeline - Test & Build Docker
+
+on:
+  push:
+    branches: [ "main", "master" ]
+
+jobs:
+  test-dan-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Ambil Kode dari Repository
+        uses: actions/checkout@v4
+
+      - name: 2. Siapkan Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: 3. Instal Dependencies & Jalankan Automated Test
+        run: |
+          pip install -r requirements.txt
+          pytest
+
+      - name: 4. Build Docker Image Otomatis
+        run: |
+          docker build -t app-flask-ci:latest .
